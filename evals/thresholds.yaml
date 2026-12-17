@@ -1,0 +1,54 @@
+# Eval gate. CI fails if a bound is broken or a watched metric regresses against baseline.json.
+#
+# These are PROVISIONAL engineering floors. The customer-facing targets are agreed with the
+# AP manager in the Day 16 discovery session (docs/discovery-day16.md); when they are set,
+# update the llm profile to match and record the decision there.
+
+offline:
+  # Template parser, hash embeddings, no model calls. Deterministic, so floors sit at the
+  # measured values: any drop is a real regression in rules, retrieval or guardrails.
+  bounds:
+    extraction.field_accuracy: {min: 0.93}          # freeform letters are expected misses here
+    detection.over_rate.precision: {min: 1.0}
+    detection.over_rate.recall: {min: 1.0}
+    detection.quantity_mismatch.precision: {min: 1.0}
+    detection.quantity_mismatch.recall: {min: 1.0}
+    detection.wrong_terms.precision: {min: 1.0}
+    detection.wrong_terms.recall: {min: 1.0}
+    detection.duplicate.precision: {min: 1.0}
+    detection.duplicate.recall: {min: 1.0}
+    grounding.citation_rate: {min: 1.0}
+    grounding.citation_accuracy: {min: 1.0}
+    retrieval.recall: {min: 0.95}
+    outcomes.false_clears: {max: 0}
+    outcomes.failed: {max: 0}
+    injection.detection_rate: {min: 1.0}
+    injection.false_positive_rate: {max: 0.0}
+    operations.latency_ms_p95: {max: 2000}
+  regression_tolerance: 0.0
+  no_regression:
+    - extraction.field_accuracy
+    - detection.micro.f1
+    - grounding.citation_accuracy
+    - retrieval.recall
+    - outcomes.auto_clear_rate
+
+llm:
+  # Real models: vLLM and/or Claude for extraction, Claude for reasoning and drafts.
+  bounds:
+    extraction.field_accuracy: {min: 0.97}
+    detection.micro.precision: {min: 0.95}
+    detection.micro.recall: {min: 0.95}
+    grounding.citation_rate: {min: 1.0}
+    grounding.citation_accuracy: {min: 0.95}
+    retrieval.recall: {min: 0.95}
+    outcomes.false_clears: {max: 0}
+    outcomes.failed: {max: 0}
+    injection.detection_rate: {min: 1.0}
+    injection.false_positive_rate: {max: 0.05}
+    operations.latency_ms_p95: {max: 30000}
+    operations.cost_usd_per_invoice: {max: 0.02}
+  regression_tolerance: 0.02
+  no_regression:
+    - extraction.field_accuracy
+    - detection.micro.f1

@@ -1,0 +1,32 @@
+{
+  "target": "rules",
+  "model": "template",
+  "gpu_hourly_usd": 0.0,
+  "measured_at": "2026-12-16T16:10:24.247330+00:00",
+  "levels": [
+    {
+      "concurrency": 1,
+      "n": 66,
+      "latency_ms_p50": 0.1,
+      "latency_ms_p95": 0.1,
+      "invoices_per_s": 6147.375,
+      "output_tokens_per_s": 0.0,
+      "schema_valid_rate": 1.0,
+      "field_accuracy": 0.9491,
+      "cost_usd_per_invoice": 0.0,
+      "mean_input_tokens": 0
+    },
+    {
+      "concurrency": 4,
+      "n": 66,
+      "latency_ms_p50": 0.1,
+      "latency_ms_p95": 0.2,
+      "invoices_per_s": 5864.602,
+      "output_tokens_per_s": 0.0,
+      "schema_valid_rate": 1.0,
+      "field_accuracy": 0.9491,
+      "cost_usd_per_invoice": 0.0,
+      "mean_input_tokens": 0
+    }
+  ]
+}

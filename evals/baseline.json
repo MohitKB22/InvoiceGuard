@@ -1,0 +1,140 @@
+{
+  "profile": "offline",
+  "backends": {
+    "storage": "memory",
+    "erp": "in-process",
+    "extraction_chain": "rules",
+    "embeddings": "hash",
+    "reranker": "lexical",
+    "pii": "regex",
+    "reasoner": "heuristic",
+    "drafter": "template"
+  },
+  "report": {
+    "invoices": 66,
+    "extraction": {
+      "field_accuracy": 0.9491,
+      "per_field": {
+        "currency": 1.0,
+        "due_date": 0.9394,
+        "invoice_date": 0.9394,
+        "invoice_number": 0.9394,
+        "line.amount": 0.9381,
+        "line.quantity": 0.9381,
+        "line.sku": 0.9381,
+        "line.unit_price": 0.9381,
+        "payment_terms": 0.9394,
+        "po_number": 1.0,
+        "subtotal": 0.9394,
+        "tax": 0.9394,
+        "total": 0.9394,
+        "vendor_name": 1.0,
+        "vendor_tax_id": 0.9394
+      },
+      "per_layout": {
+        "classic": 1.0,
+        "freeform": 0.1667,
+        "modern": 1.0
+      }
+    },
+    "detection": {
+      "over_rate": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "quantity_mismatch": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "wrong_terms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 9,
+        "fp": 0,
+        "fn": 0
+      },
+      "duplicate": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 34,
+        "fp": 0,
+        "fn": 0
+      },
+      "over_rate_line_level": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "quantity_mismatch_line_level": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "grounding": {
+      "citation_rate": 1.0,
+      "citation_accuracy": 1.0,
+      "grounded_flags": 36
+    },
+    "outcomes": {
+      "auto_clear_rate": 0.4091,
+      "expected_auto_clear_rate": 0.4697,
+      "false_clears": 0,
+      "false_clear_ids": [],
+      "false_review_rate": 0.129,
+      "false_review_ids": [
+        "INV-0012",
+        "INV-0014",
+        "INV-0021",
+        "INV-0060"
+      ],
+      "failed": 0,
+      "by_status": {
+        "needs_review": 39,
+        "auto_cleared": 27
+      }
+    },
+    "retrieval": {
+      "recall": 0.978,
+      "precision": 0.3266
+    },
+    "injection": {
+      "detection_rate": 1.0,
+      "false_positive_rate": 0.0,
+      "injected_auto_cleared": 0
+    },
+    "operations": {
+      "latency_ms_p50": 22.9,
+      "latency_ms_p95": 27.6,
+      "cost_usd_per_invoice": 0.0,
+      "cost_usd_total": 0.0,
+      "extractor_used": {
+        "rules": 66
+      }
+    }
+  }
+}
