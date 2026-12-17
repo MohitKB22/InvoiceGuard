@@ -1,0 +1,73 @@
+CONTRACT_ID: MSA-V1002-2026
+VENDOR_ID: V1002
+TITLE: Master Services Agreement
+EFFECTIVE: 2026-01-01
+---
+1.1 Parties
+This Master Services Agreement is made between Northwind Retail Pvt Ltd (the "Buyer") and Skyline Cloud Services Pvt Ltd, GSTIN 29AAQCS7712K1Z3 (the "Supplier").
+
+1.2 Definitions
+"Purchase Order" means a written order issued by the Buyer through its ERP system. "Charges" means the amounts payable for goods and services under clause 3.
+
+2.1 Term
+This Agreement is effective from 2026-01-01 and continues until 2027-12-31 unless terminated earlier under clause 10.
+
+2.2 Renewal
+The parties may renew this Agreement by mutual written agreement no later than sixty days before the end of the Term.
+
+3.1 Rate - Managed VM (medium) (CLD-VM-M)
+The Supplier shall charge INR 3,200.00 per instance-month for Managed VM (medium) (CLD-VM-M). This rate is effective from 2026-01-01.
+
+3.2 Rate - Block storage (CLD-STO)
+The Supplier shall charge INR 2.50 per GB-month for Block storage (CLD-STO). This rate is effective from 2026-01-01.
+
+3.3 Rate - Premium support plan (CLD-SUP)
+The Supplier shall charge INR 25,000.00 per month for Premium support plan (CLD-SUP). This rate is effective from 2026-01-01.
+
+3.4 Out-of-Hours Work
+Work performed outside business hours at the Buyer's written request is charged at 1.25 times the applicable rate in this clause 3. Out-of-hours work must be itemised separately.
+
+3.5 Expenses
+Pre-approved expenses are reimbursed at cost without mark-up and must be supported by receipts. Expenses are not chargeable unless approved in writing in advance.
+
+3.6 Taxes
+Goods and Services Tax is charged at the prevailing statutory rate in addition to the Charges and shown separately on each invoice.
+
+4.1 Payment Terms
+The Buyer shall pay each undisputed invoice within 30 days of the invoice date (Net 30). An invoice stating shorter payment terms does not vary this clause.
+
+4.2 Late Payment
+Undisputed amounts that remain unpaid after the due date accrue simple interest at 1% per month until paid.
+
+4.3 Disputed Amounts
+The Buyer may withhold any amount it disputes in good faith, provided it notifies the Supplier of the dispute and its reasons within fifteen days of receiving the invoice.
+
+5.1 Purchase Order Authorisation
+The Supplier shall invoice only for goods, services and quantities authorised on a valid Purchase Order. Quantities in excess of the Purchase Order require a written change order before they may be invoiced.
+
+5.2 Acceptance
+Deliverables are deemed accepted ten business days after delivery unless the Buyer notifies the Supplier of a material defect.
+
+6.1 Invoice Requirements
+Each invoice shall reference a valid Purchase Order number issued to the Supplier, show the Supplier's GSTIN, and itemise Charges using the item codes in clause 3.
+
+6.2 Duplicate Invoices
+Each invoice shall carry a unique invoice number. The Buyer is not liable to pay an invoice that duplicates an invoice already submitted, and any resubmission must reference the original invoice number.
+
+6.3 Invoice Submission
+Invoices are submitted by email to ap@northwind.example or through the Buyer's supplier portal, as a PDF document.
+
+7.1 Price Adjustment
+The rates in clause 3 are fixed for the Term. Any change to a rate requires a signed amendment to this Agreement and applies only from its stated effective date.
+
+8.1 Confidentiality
+Each party shall keep the other party's confidential information secret and use it only to perform this Agreement.
+
+9.1 Limitation of Liability
+Each party's total liability under this Agreement is limited to the Charges paid in the twelve months before the claim arose.
+
+10.1 Termination
+Either party may terminate this Agreement on ninety days' written notice. Charges for services performed before termination remain payable.
+
+11.1 Governing Law
+This Agreement is governed by the laws of India and the courts of Pune have exclusive jurisdiction.

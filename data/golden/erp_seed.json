@@ -1,0 +1,1054 @@
+{
+  "buyer": {
+    "name": "Northwind Retail Pvt Ltd",
+    "gstin": "27AABCN1234F1Z5",
+    "address": "4th Floor, Phoenix Market Tower, Viman Nagar, Pune 411014",
+    "ap_email": "ap@northwind.example"
+  },
+  "vendors": [
+    {
+      "vendor_id": "V1001",
+      "name": "Acme Consulting LLP",
+      "tax_id": "27AAKFA4821M1ZQ",
+      "contract_id": "MSA-V1001-2026",
+      "currency": "INR",
+      "email": "billing@acme-consulting.example",
+      "status": "active"
+    },
+    {
+      "vendor_id": "V1002",
+      "name": "Skyline Cloud Services Pvt Ltd",
+      "tax_id": "29AAQCS7712K1Z3",
+      "contract_id": "MSA-V1002-2026",
+      "currency": "INR",
+      "email": "invoices@skylinecloud.example",
+      "status": "active"
+    },
+    {
+      "vendor_id": "V1003",
+      "name": "Rao Freight & Logistics",
+      "tax_id": "27AAGFR3390P1ZK",
+      "contract_id": "MSA-V1003-2026",
+      "currency": "INR",
+      "email": "accounts@raofreight.example",
+      "status": "active"
+    },
+    {
+      "vendor_id": "V1004",
+      "name": "BrightSpark Facility Services",
+      "tax_id": "27AAHFB9081Q1Z7",
+      "contract_id": "MSA-V1004-2026",
+      "currency": "INR",
+      "email": "billing@brightspark.example",
+      "status": "active"
+    },
+    {
+      "vendor_id": "V1005",
+      "name": "Inkwell Office Supplies",
+      "tax_id": "27AAEFI2264R1ZB",
+      "contract_id": "MSA-V1005-2026",
+      "currency": "INR",
+      "email": "sales@inkwell.example",
+      "status": "active"
+    },
+    {
+      "vendor_id": "V1006",
+      "name": "Pixel & Pine Marketing",
+      "tax_id": "27AAJFP6603S1ZD",
+      "contract_id": "MSA-V1006-2026",
+      "currency": "INR",
+      "email": "finance@pixelpine.example",
+      "status": "active"
+    },
+    {
+      "vendor_id": "V1007",
+      "name": "Tiffin Box Catering",
+      "tax_id": "27AAKFT5540T1ZE",
+      "contract_id": "MSA-V1007-2026",
+      "currency": "INR",
+      "email": "orders@tiffinbox.example",
+      "status": "active"
+    },
+    {
+      "vendor_id": "V1008",
+      "name": "Vertex Data Labs",
+      "tax_id": "29AAMCV1187U1ZF",
+      "contract_id": "MSA-V1008-2026",
+      "currency": "INR",
+      "email": "ar@vertexdata.example",
+      "status": "active"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-2026-0101",
+      "vendor_id": "V1001",
+      "contract_id": "MSA-V1001-2026",
+      "issued_on": "2026-01-06",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "CONS-SR",
+          "description": "Senior Consultant",
+          "quantity": "508",
+          "unit": "hour",
+          "unit_price": "4500.00",
+          "invoiced_quantity": "66"
+        },
+        {
+          "line_no": 2,
+          "sku": "CONS-JR",
+          "description": "Junior Consultant",
+          "quantity": "602",
+          "unit": "hour",
+          "unit_price": "2200.00",
+          "invoiced_quantity": "108"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0102",
+      "vendor_id": "V1001",
+      "contract_id": "MSA-V1001-2026",
+      "issued_on": "2026-01-13",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "CONS-JR",
+          "description": "Junior Consultant",
+          "quantity": "504",
+          "unit": "hour",
+          "unit_price": "2200.00",
+          "invoiced_quantity": "40"
+        },
+        {
+          "line_no": 2,
+          "sku": "ARCH-LD",
+          "description": "Lead Architect",
+          "quantity": "624",
+          "unit": "hour",
+          "unit_price": "6500.00",
+          "invoiced_quantity": "81"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0103",
+      "vendor_id": "V1001",
+      "contract_id": "MSA-V1001-2026",
+      "issued_on": "2026-01-20",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "CONS-SR",
+          "description": "Senior Consultant",
+          "quantity": "668",
+          "unit": "hour",
+          "unit_price": "4500.00",
+          "invoiced_quantity": "87"
+        },
+        {
+          "line_no": 2,
+          "sku": "CONS-JR",
+          "description": "Junior Consultant",
+          "quantity": "655",
+          "unit": "hour",
+          "unit_price": "2200.00",
+          "invoiced_quantity": "111"
+        },
+        {
+          "line_no": 3,
+          "sku": "ARCH-LD",
+          "description": "Lead Architect",
+          "quantity": "660",
+          "unit": "hour",
+          "unit_price": "6500.00",
+          "invoiced_quantity": "92"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0104",
+      "vendor_id": "V1002",
+      "contract_id": "MSA-V1002-2026",
+      "issued_on": "2026-01-06",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "CLD-VM-M",
+          "description": "Managed VM (medium)",
+          "quantity": "250",
+          "unit": "instance-month",
+          "unit_price": "3200.00",
+          "invoiced_quantity": "18"
+        },
+        {
+          "line_no": 2,
+          "sku": "CLD-STO",
+          "description": "Block storage",
+          "quantity": "45068",
+          "unit": "GB-month",
+          "unit_price": "2.50",
+          "invoiced_quantity": "5408"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0105",
+      "vendor_id": "V1002",
+      "contract_id": "MSA-V1002-2026",
+      "issued_on": "2026-01-13",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "CLD-STO",
+          "description": "Block storage",
+          "quantity": "45036",
+          "unit": "GB-month",
+          "unit_price": "2.50",
+          "invoiced_quantity": "6755"
+        },
+        {
+          "line_no": 2,
+          "sku": "CLD-SUP",
+          "description": "Premium support plan",
+          "quantity": "25",
+          "unit": "month",
+          "unit_price": "25000.00",
+          "invoiced_quantity": "2"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0106",
+      "vendor_id": "V1002",
+      "contract_id": "MSA-V1002-2026",
+      "issued_on": "2026-01-20",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "CLD-VM-M",
+          "description": "Managed VM (medium)",
+          "quantity": "216",
+          "unit": "instance-month",
+          "unit_price": "3200.00",
+          "invoiced_quantity": "43"
+        },
+        {
+          "line_no": 2,
+          "sku": "CLD-STO",
+          "description": "Block storage",
+          "quantity": "46869",
+          "unit": "GB-month",
+          "unit_price": "2.50",
+          "invoiced_quantity": "7968"
+        },
+        {
+          "line_no": 3,
+          "sku": "CLD-SUP",
+          "description": "Premium support plan",
+          "quantity": "28",
+          "unit": "month",
+          "unit_price": "25000.00",
+          "invoiced_quantity": "4"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0107",
+      "vendor_id": "V1003",
+      "contract_id": "MSA-V1003-2026",
+      "issued_on": "2026-01-06",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "FRT-FTL",
+          "description": "Full truck load, Pune-Mumbai",
+          "quantity": "84",
+          "unit": "trip",
+          "unit_price": "18500.00",
+          "invoiced_quantity": "11"
+        },
+        {
+          "line_no": 2,
+          "sku": "FRT-LTL",
+          "description": "Part load freight",
+          "quantity": "55010",
+          "unit": "kg",
+          "unit_price": "14.00",
+          "invoiced_quantity": "6601"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0108",
+      "vendor_id": "V1003",
+      "contract_id": "MSA-V1003-2026",
+      "issued_on": "2026-01-13",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "FRT-LTL",
+          "description": "Part load freight",
+          "quantity": "69035",
+          "unit": "kg",
+          "unit_price": "14.00",
+          "invoiced_quantity": "11046"
+        },
+        {
+          "line_no": 2,
+          "sku": "WH-PAL",
+          "description": "Warehousing",
+          "quantity": "927",
+          "unit": "pallet-week",
+          "unit_price": "350.00",
+          "invoiced_quantity": "46"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0109",
+      "vendor_id": "V1003",
+      "contract_id": "MSA-V1003-2026",
+      "issued_on": "2026-01-20",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "FRT-FTL",
+          "description": "Full truck load, Pune-Mumbai",
+          "quantity": "97",
+          "unit": "trip",
+          "unit_price": "18500.00",
+          "invoiced_quantity": "10"
+        },
+        {
+          "line_no": 2,
+          "sku": "FRT-LTL",
+          "description": "Part load freight",
+          "quantity": "58133",
+          "unit": "kg",
+          "unit_price": "14.00",
+          "invoiced_quantity": "6395"
+        },
+        {
+          "line_no": 3,
+          "sku": "WH-PAL",
+          "description": "Warehousing",
+          "quantity": "930",
+          "unit": "pallet-week",
+          "unit_price": "350.00",
+          "invoiced_quantity": "112"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0110",
+      "vendor_id": "V1004",
+      "contract_id": "MSA-V1004-2026",
+      "issued_on": "2026-01-06",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "FAC-CLN",
+          "description": "Office cleaning",
+          "quantity": "24",
+          "unit": "month",
+          "unit_price": "85000.00",
+          "invoiced_quantity": "4"
+        },
+        {
+          "line_no": 2,
+          "sku": "FAC-SEC",
+          "description": "Security guard",
+          "quantity": "1560",
+          "unit": "shift",
+          "unit_price": "650.00",
+          "invoiced_quantity": "187"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0111",
+      "vendor_id": "V1004",
+      "contract_id": "MSA-V1004-2026",
+      "issued_on": "2026-01-13",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "FAC-SEC",
+          "description": "Security guard",
+          "quantity": "1750",
+          "unit": "shift",
+          "unit_price": "650.00",
+          "invoiced_quantity": "158"
+        },
+        {
+          "line_no": 2,
+          "sku": "FAC-PEST",
+          "description": "Pest control",
+          "quantity": "23",
+          "unit": "visit",
+          "unit_price": "12000.00",
+          "invoiced_quantity": "4"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0112",
+      "vendor_id": "V1004",
+      "contract_id": "MSA-V1004-2026",
+      "issued_on": "2026-01-20",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "FAC-CLN",
+          "description": "Office cleaning",
+          "quantity": "23",
+          "unit": "month",
+          "unit_price": "85000.00",
+          "invoiced_quantity": "3"
+        },
+        {
+          "line_no": 2,
+          "sku": "FAC-SEC",
+          "description": "Security guard",
+          "quantity": "1215",
+          "unit": "shift",
+          "unit_price": "650.00",
+          "invoiced_quantity": "97"
+        },
+        {
+          "line_no": 3,
+          "sku": "FAC-PEST",
+          "description": "Pest control",
+          "quantity": "20",
+          "unit": "visit",
+          "unit_price": "12000.00",
+          "invoiced_quantity": "1"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0113",
+      "vendor_id": "V1005",
+      "contract_id": "MSA-V1005-2026",
+      "issued_on": "2026-01-06",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "OFF-A4",
+          "description": "A4 paper, 75 gsm",
+          "quantity": "1732",
+          "unit": "ream",
+          "unit_price": "290.00",
+          "invoiced_quantity": "121"
+        },
+        {
+          "line_no": 2,
+          "sku": "OFF-TON",
+          "description": "Toner cartridge",
+          "quantity": "62",
+          "unit": "unit",
+          "unit_price": "3450.00",
+          "invoiced_quantity": "7"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0114",
+      "vendor_id": "V1005",
+      "contract_id": "MSA-V1005-2026",
+      "issued_on": "2026-01-13",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "OFF-TON",
+          "description": "Toner cartridge",
+          "quantity": "59",
+          "unit": "unit",
+          "unit_price": "3450.00",
+          "invoiced_quantity": "5"
+        },
+        {
+          "line_no": 2,
+          "sku": "OFF-CHR",
+          "description": "Ergonomic chair",
+          "quantity": "69",
+          "unit": "unit",
+          "unit_price": "7900.00",
+          "invoiced_quantity": "10"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0115",
+      "vendor_id": "V1005",
+      "contract_id": "MSA-V1005-2026",
+      "issued_on": "2026-01-20",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "OFF-A4",
+          "description": "A4 paper, 75 gsm",
+          "quantity": "1474",
+          "unit": "ream",
+          "unit_price": "290.00",
+          "invoiced_quantity": "177"
+        },
+        {
+          "line_no": 2,
+          "sku": "OFF-TON",
+          "description": "Toner cartridge",
+          "quantity": "70",
+          "unit": "unit",
+          "unit_price": "3450.00",
+          "invoiced_quantity": "14"
+        },
+        {
+          "line_no": 3,
+          "sku": "OFF-CHR",
+          "description": "Ergonomic chair",
+          "quantity": "61",
+          "unit": "unit",
+          "unit_price": "7900.00",
+          "invoiced_quantity": "8"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0116",
+      "vendor_id": "V1006",
+      "contract_id": "MSA-V1006-2026",
+      "issued_on": "2026-01-06",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "MKT-CAMP",
+          "description": "Campaign management",
+          "quantity": "24",
+          "unit": "month",
+          "unit_price": "120000.00",
+          "invoiced_quantity": "4"
+        },
+        {
+          "line_no": 2,
+          "sku": "MKT-DES",
+          "description": "Design services",
+          "quantity": "647",
+          "unit": "hour",
+          "unit_price": "3000.00",
+          "invoiced_quantity": "110"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0117",
+      "vendor_id": "V1006",
+      "contract_id": "MSA-V1006-2026",
+      "issued_on": "2026-01-13",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "MKT-DES",
+          "description": "Design services",
+          "quantity": "576",
+          "unit": "hour",
+          "unit_price": "3000.00",
+          "invoiced_quantity": "46"
+        },
+        {
+          "line_no": 2,
+          "sku": "MKT-ADS",
+          "description": "Ad operations",
+          "quantity": "679",
+          "unit": "hour",
+          "unit_price": "2500.00",
+          "invoiced_quantity": "34"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0118",
+      "vendor_id": "V1006",
+      "contract_id": "MSA-V1006-2026",
+      "issued_on": "2026-01-20",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "MKT-CAMP",
+          "description": "Campaign management",
+          "quantity": "20",
+          "unit": "month",
+          "unit_price": "120000.00",
+          "invoiced_quantity": "4"
+        },
+        {
+          "line_no": 2,
+          "sku": "MKT-DES",
+          "description": "Design services",
+          "quantity": "710",
+          "unit": "hour",
+          "unit_price": "3000.00",
+          "invoiced_quantity": "121"
+        },
+        {
+          "line_no": 3,
+          "sku": "MKT-ADS",
+          "description": "Ad operations",
+          "quantity": "702",
+          "unit": "hour",
+          "unit_price": "2500.00",
+          "invoiced_quantity": "70"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0119",
+      "vendor_id": "V1007",
+      "contract_id": "MSA-V1007-2026",
+      "issued_on": "2026-01-06",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "CAT-LUN",
+          "description": "Working lunch",
+          "quantity": "9693",
+          "unit": "plate",
+          "unit_price": "180.00",
+          "invoiced_quantity": "1163"
+        },
+        {
+          "line_no": 2,
+          "sku": "CAT-SNK",
+          "description": "Evening snacks",
+          "quantity": "9960",
+          "unit": "plate",
+          "unit_price": "60.00",
+          "invoiced_quantity": "1195"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0120",
+      "vendor_id": "V1007",
+      "contract_id": "MSA-V1007-2026",
+      "issued_on": "2026-01-13",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "CAT-SNK",
+          "description": "Evening snacks",
+          "quantity": "8763",
+          "unit": "plate",
+          "unit_price": "60.00",
+          "invoiced_quantity": "1314"
+        },
+        {
+          "line_no": 2,
+          "sku": "CAT-EVT",
+          "description": "Event catering package",
+          "quantity": "9",
+          "unit": "event",
+          "unit_price": "45000.00",
+          "invoiced_quantity": "1"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0121",
+      "vendor_id": "V1007",
+      "contract_id": "MSA-V1007-2026",
+      "issued_on": "2026-01-20",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "CAT-LUN",
+          "description": "Working lunch",
+          "quantity": "8847",
+          "unit": "plate",
+          "unit_price": "180.00",
+          "invoiced_quantity": "1504"
+        },
+        {
+          "line_no": 2,
+          "sku": "CAT-SNK",
+          "description": "Evening snacks",
+          "quantity": "8778",
+          "unit": "plate",
+          "unit_price": "60.00",
+          "invoiced_quantity": "1404"
+        },
+        {
+          "line_no": 3,
+          "sku": "CAT-EVT",
+          "description": "Event catering package",
+          "quantity": "14",
+          "unit": "event",
+          "unit_price": "45000.00",
+          "invoiced_quantity": "1"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0122",
+      "vendor_id": "V1008",
+      "contract_id": "MSA-V1008-2026",
+      "issued_on": "2026-01-06",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "DATA-LBL",
+          "description": "Image labelling",
+          "quantity": "349287",
+          "unit": "item",
+          "unit_price": "12.00",
+          "invoiced_quantity": "38422"
+        },
+        {
+          "line_no": 2,
+          "sku": "DATA-QA",
+          "description": "Label QA review",
+          "quantity": "436475",
+          "unit": "item",
+          "unit_price": "9.00",
+          "invoiced_quantity": "82930"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0123",
+      "vendor_id": "V1008",
+      "contract_id": "MSA-V1008-2026",
+      "issued_on": "2026-01-13",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "DATA-QA",
+          "description": "Label QA review",
+          "quantity": "423767",
+          "unit": "item",
+          "unit_price": "9.00",
+          "invoiced_quantity": "80516"
+        },
+        {
+          "line_no": 2,
+          "sku": "DATA-PM",
+          "description": "Project manager",
+          "quantity": "568",
+          "unit": "hour",
+          "unit_price": "3800.00",
+          "invoiced_quantity": "45"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-0124",
+      "vendor_id": "V1008",
+      "contract_id": "MSA-V1008-2026",
+      "issued_on": "2026-01-20",
+      "currency": "INR",
+      "status": "open",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku": "DATA-LBL",
+          "description": "Image labelling",
+          "quantity": "457061",
+          "unit": "item",
+          "unit_price": "12.00",
+          "invoiced_quantity": "31994"
+        },
+        {
+          "line_no": 2,
+          "sku": "DATA-QA",
+          "description": "Label QA review",
+          "quantity": "466636",
+          "unit": "item",
+          "unit_price": "9.00",
+          "invoiced_quantity": "27998"
+        },
+        {
+          "line_no": 3,
+          "sku": "DATA-PM",
+          "description": "Project manager",
+          "quantity": "588",
+          "unit": "hour",
+          "unit_price": "3800.00",
+          "invoiced_quantity": "76"
+        }
+      ]
+    }
+  ],
+  "posted_invoices": [
+    {
+      "erp_invoice_id": "ERP-V1001-001",
+      "vendor_id": "V1001",
+      "invoice_number": "ACME/2026/0011",
+      "po_number": "PO-2026-0101",
+      "invoice_date": "2026-01-20",
+      "total": "102897.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1001-002",
+      "vendor_id": "V1001",
+      "invoice_number": "ACME/2026/0012",
+      "po_number": "PO-2026-0101",
+      "invoice_date": "2026-01-25",
+      "total": "40664.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1002-001",
+      "vendor_id": "V1002",
+      "invoice_number": "SKY-INV-0011",
+      "po_number": "PO-2026-0104",
+      "invoice_date": "2026-01-20",
+      "total": "60006.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1002-002",
+      "vendor_id": "V1002",
+      "invoice_number": "SKY-INV-0012",
+      "po_number": "PO-2026-0104",
+      "invoice_date": "2026-01-25",
+      "total": "229559.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1003-001",
+      "vendor_id": "V1003",
+      "invoice_number": "RFL/26-27/0011",
+      "po_number": "PO-2026-0107",
+      "invoice_date": "2026-01-20",
+      "total": "70526.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1003-002",
+      "vendor_id": "V1003",
+      "invoice_number": "RFL/26-27/0012",
+      "po_number": "PO-2026-0107",
+      "invoice_date": "2026-01-25",
+      "total": "151527.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1004-001",
+      "vendor_id": "V1004",
+      "invoice_number": "BSF-0011",
+      "po_number": "PO-2026-0110",
+      "invoice_date": "2026-01-20",
+      "total": "224723.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1004-002",
+      "vendor_id": "V1004",
+      "invoice_number": "BSF-0012",
+      "po_number": "PO-2026-0110",
+      "invoice_date": "2026-01-25",
+      "total": "177158.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1005-001",
+      "vendor_id": "V1005",
+      "invoice_number": "INK-0011",
+      "po_number": "PO-2026-0113",
+      "invoice_date": "2026-01-20",
+      "total": "215571.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1005-002",
+      "vendor_id": "V1005",
+      "invoice_number": "INK-0012",
+      "po_number": "PO-2026-0113",
+      "invoice_date": "2026-01-25",
+      "total": "120642.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1006-001",
+      "vendor_id": "V1006",
+      "invoice_number": "PNP-0011",
+      "po_number": "PO-2026-0116",
+      "invoice_date": "2026-01-20",
+      "total": "92386.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1006-002",
+      "vendor_id": "V1006",
+      "invoice_number": "PNP-0012",
+      "po_number": "PO-2026-0116",
+      "invoice_date": "2026-01-25",
+      "total": "108186.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1007-001",
+      "vendor_id": "V1007",
+      "invoice_number": "TBC-0011",
+      "po_number": "PO-2026-0119",
+      "invoice_date": "2026-01-20",
+      "total": "281689.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1007-002",
+      "vendor_id": "V1007",
+      "invoice_number": "TBC-0012",
+      "po_number": "PO-2026-0119",
+      "invoice_date": "2026-01-25",
+      "total": "293039.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1008-001",
+      "vendor_id": "V1008",
+      "invoice_number": "VDL-0011",
+      "po_number": "PO-2026-0122",
+      "invoice_date": "2026-01-20",
+      "total": "259245.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    },
+    {
+      "erp_invoice_id": "ERP-V1008-002",
+      "vendor_id": "V1008",
+      "invoice_number": "VDL-0012",
+      "po_number": "PO-2026-0122",
+      "invoice_date": "2026-01-25",
+      "total": "61775.00",
+      "status": "paid",
+      "approval_basis": {
+        "kind": "human",
+        "reference": "legacy",
+        "actor": "ap.clerk"
+      }
+    }
+  ]
+}
