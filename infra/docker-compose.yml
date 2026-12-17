@@ -1,0 +1,77 @@
+# Full local stack: Postgres + pgvector, mock ERP, API and queue worker.
+#
+#   cp .env.example .env            # optionally add ANTHROPIC_API_KEY, LANGFUSE_* keys
+#   docker compose -f infra/docker-compose.yml up --build
+#   open http://localhost:8000/docs
+#
+# GPU machine: add `--profile gpu` to also serve the open extraction model with vLLM,
+# and set VLLM_BASE_URL=http://vllm:8000/v1 in .env.
+name: invoiceguard
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql://invoiceguard:invoiceguard@postgres:5432/invoiceguard
+  ERP_BASE_URL: http://erp-mock:8100
+  ERP_API_KEY: ${ERP_MOCK_API_KEY:-local-erp-key}
+  PUBLIC_BASE_URL: http://localhost:8000
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: invoiceguard
+      POSTGRES_PASSWORD: invoiceguard
+      POSTGRES_DB: invoiceguard
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invoiceguard"]
+      interval: 5s
+      retries: 20
+
+  erp-mock:
+    build: {context: .., dockerfile: infra/Dockerfile.erp}
+    environment:
+      ERP_MOCK_API_KEY: ${ERP_MOCK_API_KEY:-local-erp-key}
+      ERP_MOCK_LATENCY_MS: ${ERP_MOCK_LATENCY_MS:-50}
+      ERP_MOCK_FAILURE_RATE: ${ERP_MOCK_FAILURE_RATE:-0}
+    ports: ["8100:8100"]
+
+  api:
+    build: {context: .., dockerfile: infra/Dockerfile}
+    env_file: [{path: ../.env, required: false}]
+    environment:
+      <<: *app-env
+      PROCESSING_MODE: queue
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      erp-mock: {condition: service_started}
+
+  worker:
+    build: {context: .., dockerfile: infra/Dockerfile}
+    command: ["python", "-m", "app.worker"]
+    env_file: [{path: ../.env, required: false}]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: invoiceguard-worker
+    depends_on:
+      postgres: {condition: service_healthy}
+      api: {condition: service_started}
+    deploy:
+      replicas: 2   # SKIP LOCKED makes concurrent workers safe
+
+  vllm:
+    profiles: ["gpu"]
+    image: vllm/vllm-openai:latest
+    command: ["--model", "${VLLM_MODEL:-Qwen/Qwen2.5-3B-Instruct}", "--max-model-len", "8192",
+              "--gpu-memory-utilization", "0.85"]
+    ports: ["8001:8000"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+
+volumes:
+  pgdata:

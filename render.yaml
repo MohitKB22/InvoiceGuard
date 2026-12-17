@@ -1,0 +1,62 @@
+# Render Blueprint (Render reads render.yaml from the repo root).
+# Two free web services: the API and the mock ERP. Postgres (with pgvector) is external,
+# e.g. Neon's free tier; paste its connection string into DATABASE_URL when prompted.
+#
+# Free-tier profile (512 MB): fastembed bge-small embeddings + Presidio PII redaction, with the
+# lexical reranker instead of the cross-encoder (both ONNX models together exceed 512 MB).
+# Processing is inline (background workers are not on the free plan); the queue worker runs
+# in docker compose. See docs/deployment.md.
+services:
+  - type: web
+    name: invoiceguard-erp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infra/Dockerfile.erp
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ERP_MOCK_API_KEY
+        generateValue: true
+      - key: ERP_MOCK_LATENCY_MS
+        value: "30"
+
+  - type: web
+    name: invoiceguard-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infra/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: PROCESSING_MODE
+        value: inline
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: API_KEYS
+        generateValue: true
+      - key: ERP_API_KEY
+        fromService: {type: web, name: invoiceguard-erp, envVarKey: ERP_MOCK_API_KEY}
+      - key: ERP_BASE_URL
+        sync: false          # https://invoiceguard-erp.onrender.com (or your service's URL)
+      - key: ERP_TIMEOUT_S
+        value: "60"          # free services sleep; the first call waits for the ERP to wake
+      - key: DATABASE_URL
+        sync: false          # Postgres with pgvector, e.g. Neon
+      - key: DB_POOL_SIZE
+        value: "3"
+      - key: EMBEDDING_BACKEND
+        value: fastembed
+      - key: RERANKER_BACKEND
+        value: lexical
+      - key: PII_BACKEND
+        value: presidio
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false          # optional: Claude extraction fallback, reasoning and drafts
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
