@@ -8,7 +8,13 @@ comes from a passed rule check or a human click, and invoice text is treated as 
 
 [![ci](https://github.com/MohitKB22/InvoiceGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/MohitKB22/InvoiceGuard/actions/workflows/ci.yml)
 
-**Live demo:** see [Deployment](#deployment) · **API docs:** `/docs` on any running instance
+**Live demo:** https://invoiceguard-api-fuu9.onrender.com · [Swagger UI](https://invoiceguard-api-fuu9.onrender.com/docs) · [health](https://invoiceguard-api-fuu9.onrender.com/health) (free tier: the first request after a pause takes about a minute)
+
+Try it without a key: `GET /demo/samples` lists the bundled synthetic invoices, and
+`POST /demo/samples/INV-0004` runs one through the real pipeline (Neon Postgres + pgvector, the
+separate ERP service, bge-small embeddings, Presidio). `INV-0006` clears; `INV-0004` is billed above
+its contract rate; `INV-0001` hides a prompt injection in white text; run any sample twice to see
+duplicate detection.
 
 ---
 
@@ -54,7 +60,7 @@ hash embeddings, regex PII). CI fails if any of these regress.
 | Field-level extraction accuracy | 0.949 (1.000 on the two template layouts; letter-style invoices need the model path) |
 | Clause retrieval recall (Ragas ID-based) | 0.978 (misses are only the letter-style invoices with no extracted lines) |
 | Auto-cleared share | 0.41 of invoices (0.47 is the ceiling on this set) |
-| p95 latency / model cost per invoice | ~30 ms / USD 0 (offline profile) |
+| p95 latency / model cost per invoice | ~30 ms / USD 0 (offline profile); ~2.1 s on the hosted free tier with Presidio and bge-small |
 
 Numbers for the model paths (Claude extraction and reasoning, vLLM extraction) come from
 `--profile llm` and `bench/`, and are not quoted here until they have been measured.
