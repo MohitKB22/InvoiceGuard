@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -25,7 +25,8 @@ class Settings(BaseSettings):
     app_env: Literal["dev", "test", "prod"] = "dev"
     log_level: str = "INFO"
     log_json: bool = True
-    api_keys: list[str] = Field(default_factory=list, description="Accepted X-API-Key values")
+    # NoDecode: read "a,b" from the environment as CSV (the validator below), not as JSON.
+    api_keys: Annotated[list[str], NoDecode] = Field(default_factory=list, description="Accepted X-API-Key values")
     public_base_url: str = "http://localhost:8000"
     processing_mode: Literal["inline", "queue"] = "inline"
     demo_enabled: bool = False  # public /demo endpoints that run bundled synthetic invoices
@@ -65,7 +66,7 @@ class Settings(BaseSettings):
     vllm_model: str = "Qwen/Qwen2.5-3B-Instruct"
     vllm_api_key: str = "EMPTY"
 
-    extraction_chain: list[str] = Field(default_factory=lambda: ["vllm", "anthropic", "rules"])
+    extraction_chain: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["vllm", "anthropic", "rules"])
     extraction_min_confidence: float = 0.85
 
     pricing_path: Path = ROOT / "app" / "observability" / "pricing.yaml"
