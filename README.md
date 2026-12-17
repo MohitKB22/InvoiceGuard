@@ -78,7 +78,7 @@ Targets are agreed with the AP manager in the Day 16 discovery session
 | **FastAPI backend** | `POST /invoices`, `POST /invoices/inbound-email`, `GET /invoices/{id}`, `POST /approvals/{id}`, `/health`, `/metrics`, `/stats` (`app/api/`) |
 | **Vector database** | pgvector (HNSW, cosine) in the same Postgres as invoices, audit log and LangGraph checkpoints (`app/db/models.py`) |
 | **AI inference** | vLLM on a free notebook GPU, benchmarked against the API (`bench/`); confidence-based router with fallback (`app/extraction/router.py`) |
-| **Evaluation** | Labelled, byte-reproducible golden set; eval gate in CI; Ragas (retrieval) and DeepEval (drafts) in pytest; red-team suite (`evals/`, `data/synthetic/`) |
+| **Evaluation** | Labelled golden set that regenerates exactly from its seed; eval gate in CI; Ragas (retrieval) and DeepEval (drafts) in pytest; red-team suite (`evals/`, `data/synthetic/`) |
 | **Guardrails** | Presidio redaction before model calls, regex redaction on every log line, injection screen, Pydantic schemas, read-only tool allow-list, draft output checks (`app/guardrails/`, `app/agent/tools.py`) |
 | **Logging and monitoring** | OpenTelemetry spans exported to Langfuse with `gen_ai.*` attributes; JSON logs with trace ids; Prometheus cost, latency, auto-clear and guardrail metrics (`app/observability/`) |
 | **Docker** | Compose with postgres-pgvector, erp-mock, api and worker (x2), plus an optional vLLM GPU profile (`infra/`) |
@@ -115,7 +115,7 @@ laptop and in production. `GET /health` reports which backend is active for each
 ```bash
 make test           # 90 unit + integration tests; set TEST_DATABASE_URL to include the Postgres ones
 make eval           # offline eval gate + Ragas, DeepEval and red-team suites
-make golden-check   # the golden set regenerates byte-for-byte from its seed
+make golden-check   # the golden set regenerates from its seed (labels byte-for-byte, PDFs by text)
 make eval-llm       # real models (needs ANTHROPIC_API_KEY); costs money
 ```
 

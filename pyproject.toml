@@ -42,7 +42,7 @@ ml = ["fastembed>=0.4"]
 guardrails = ["presidio-analyzer>=2.2", "presidio-anonymizer>=2.2"]
 # LLM-quality evals (DeepEval, Ragas)
 eval = ["deepeval>=2.0", "ragas>=0.2"]
-# reportlab is pinned: the golden PDFs must regenerate byte-for-byte in CI.
+# reportlab is pinned so the golden PDFs regenerate with identical content in CI.
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "reportlab==5.1.3", "types-PyYAML"]
 
 [tool.setuptools.packages.find]

@@ -2,7 +2,7 @@
 
     python -m data.synthetic.generate --out data/golden --seed 2026        # golden (held out)
     python -m data.synthetic.generate --out data/dev --seed 7              # dev set for tuning
-    python -m data.synthetic.generate --out data/golden --seed 2026 --check  # CI: byte-identical?
+    python -m data.synthetic.generate --out data/golden --seed 2026 --check  # CI: still reproducible?
 
 Labels are not taken from the scenario that shaped an invoice. An oracle
 replays the invoices in arrival order against ground-truth contract terms and
@@ -384,6 +384,21 @@ def erp_seed(pos: list[PO], posted: list[dict]) -> dict:
     }
 
 
+def fingerprints(out: Path) -> dict[str, str]:
+    """Content hashes: text files byte-for-byte, PDFs by their extracted text.
+
+    PDF bytes are not compared because compressed streams differ between zlib
+    builds (CI vs laptop) even when every page says exactly the same thing.
+    """
+    from app.extraction.pdf import pdf_to_text
+
+    result = {}
+    for p in sorted(x for x in out.rglob("*") if x.is_file() and x.name != "MANIFEST.json"):
+        data = pdf_to_text(p.read_bytes()).encode() if p.suffix == ".pdf" else p.read_bytes()
+        result[str(p.relative_to(out))] = hashlib.sha256(data).hexdigest()
+    return result
+
+
 def generate(out: Path, seed: int) -> dict:
     rng = random.Random(seed)
     pos, posted = build_world(rng)
@@ -401,13 +416,12 @@ def generate(out: Path, seed: int) -> dict:
         for row in labels:
             fh.write(json.dumps(row, sort_keys=True) + "\n")
 
-    files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "MANIFEST.json")
     manifest = {
         "seed": seed,
         "invoices": len(labels),
         "scenarios": {s: sum(1 for r in labels if r["scenario"] == s) for s in SCENARIOS},
         "expected_auto_cleared": sum(1 for r in labels if r["expected_outcome"] == "auto_cleared"),
-        "sha256": {str(p.relative_to(out)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+        "sha256": fingerprints(out),
     }
     (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return manifest

@@ -5,8 +5,8 @@
 * ``freeform`` a covering letter with the charges written in prose
 
 The first two are what a template parser can handle; the third is there so the
-extraction router has a reason to fall back to a model. Output is byte-stable
-(``invariant=1``) so CI can regenerate the golden set and compare hashes.
+extraction router has a reason to fall back to a model. Output is deterministic
+(``invariant=1``); CI regenerates the golden set and compares its text content.
 """
 
 from __future__ import annotations
