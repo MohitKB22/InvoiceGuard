@@ -75,3 +75,15 @@ def test_policy_clauses_found_for_every_contract(retriever, kind, section):  # t
 def test_search_is_scoped_to_one_contract(retriever):  # type: ignore[no-untyped-def]
     hits = retriever.search("MSA-V1005-2026", rate_query("CONS-SR", "Senior Consultant", "hour"))
     assert all(h.clause.contract_id == "MSA-V1005-2026" for h in hits)
+
+
+def test_index_currency_check_detects_an_embedder_change():
+    from app.retrieval.indexer import index_directory, index_is_current
+
+    r = HybridRetriever(InMemoryClauseStore(), HashEmbedder(384), LexicalReranker())
+    assert not index_is_current(r, GOLDEN / "contracts")
+    index_directory(r, GOLDEN / "contracts")
+    assert index_is_current(r, GOLDEN / "contracts")
+    r.embedder = HashEmbedder(384)
+    r.embedder._vec = lambda text: [1.0] + [0.0] * 383  # a different model
+    assert not index_is_current(r, GOLDEN / "contracts")

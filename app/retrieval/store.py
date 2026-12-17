@@ -21,6 +21,7 @@ class ClauseStore(Protocol):
     def dense_search(self, contract_id: str, vector: list[float], k: int) -> list[tuple[Clause, float]]: ...
     def clauses_for(self, contract_id: str) -> list[Clause]: ...
     def get(self, clause_id: str) -> Clause | None: ...
+    def vector_for(self, clause_id: str) -> list[float] | None: ...
     def count(self) -> int: ...
 
 
@@ -49,6 +50,10 @@ class InMemoryClauseStore:
     def get(self, clause_id: str) -> Clause | None:
         row = self._rows.get(clause_id)
         return row[0] if row else None
+
+    def vector_for(self, clause_id: str) -> list[float] | None:
+        row = self._rows.get(clause_id)
+        return list(row[1]) if row else None
 
     def count(self) -> int:
         return len(self._rows)
@@ -102,6 +107,13 @@ class PgVectorClauseStore:
         with self._sf() as s:
             row = s.get(ContractChunk, clause_id)
             return self._to_clause(row) if row else None
+
+    def vector_for(self, clause_id: str) -> list[float] | None:
+        from app.db.models import ContractChunk
+
+        with self._sf() as s:
+            row = s.get(ContractChunk, clause_id)
+            return [float(x) for x in row.embedding] if row is not None else None
 
     def count(self) -> int:
         from app.db.models import ContractChunk

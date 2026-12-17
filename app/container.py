@@ -135,9 +135,9 @@ def build_services(s: Settings, *, index: bool | None = None, erp: Any = None) -
         top_k=s.retrieval_top_k,
     )
     if index if index is not None else s.index_on_startup:
-        from app.retrieval.indexer import index_directory
+        from app.retrieval.indexer import index_directory, index_is_current
 
-        if store.count() == 0 or not s.use_database:
+        if not s.use_database or not index_is_current(retriever, s.contracts_dir):
             index_directory(retriever, s.contracts_dir)
 
     llm = AnthropicLLM(s.anthropic_api_key, str(s.pricing_path), s.llm_timeout_s) if s.anthropic_api_key else None

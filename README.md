@@ -107,7 +107,7 @@ laptop and in production. `GET /health` reports which backend is active for each
 ## Tests and evals
 
 ```bash
-make test           # 86 unit + integration tests; set TEST_DATABASE_URL to include the Postgres ones
+make test           # 87 unit + integration tests; set TEST_DATABASE_URL to include the Postgres ones
 make eval           # offline eval gate + Ragas, DeepEval and red-team suites
 make golden-check   # the golden set regenerates byte-for-byte from its seed
 make eval-llm       # real models (needs ANTHROPIC_API_KEY); costs money
