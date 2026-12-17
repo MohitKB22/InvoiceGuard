@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+.DS_Store
+.idea/
+.vscode/
+# generated locally; golden set is committed, dev sets are not
+data/dev/
+# eval reports are CI artifacts; keep the folder
+evals/reports/*
+!evals/reports/.gitkeep
+.deepeval/
+.deepeval*
+!evals/reports/offline-latest.md
