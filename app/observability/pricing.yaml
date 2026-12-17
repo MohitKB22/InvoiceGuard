@@ -1,0 +1,10 @@
+# USD per million tokens. Source: platform.claude.com/docs/en/about-claude/pricing (checked Dec 2026).
+# Re-check before quoting cost numbers; prices change. Unknown models are costed at 0 and logged.
+claude-opus-5-5:   {input: 4.00, output: 20.00}
+claude-sonnet-5-5: {input: 2.00, output: 10.00}
+# Haiku 5.5 rate for prompts up to 100K tokens (invoices are far below that).
+claude-haiku-5-5:  {input: 0.10, output: 0.50}
+
+# Self-hosted vLLM: no per-token bill. Cost per invoice is GPU $/hour divided by
+# throughput, computed by bench/run_bench.py from the measured numbers instead.
+vllm: {input: 0.0, output: 0.0}
